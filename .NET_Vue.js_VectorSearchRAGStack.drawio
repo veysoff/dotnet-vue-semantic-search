@@ -1,9 +1,46 @@
 <mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36" version="26.2.13">
   <diagram name="Страница — 1" id="pe3NP3PpJzIH4RE6Axhk">
-    <mxGraphModel>
+    <mxGraphModel dx="2068" dy="1103" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
+        <mxCell id="node_vue" value="User Interface (Vue 3)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#42b883;fontColor=#ffffff;strokeColor=#35495e;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="320" y="40" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="node_dotnet" value=".NET Backend API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#512bd4;fontColor=#ffffff;strokeColor=#2d1a70;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="320" y="180" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="node_db" value="PostgreSQL + pgvector" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#336791;fontColor=#ffffff;strokeColor=#274d6e;" vertex="1" parent="1">
+          <mxGeometry x="160" y="340" width="140" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="node_ai" value="Embedding Provider&#xa;(Ollama / Azure)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="480" y="320" width="180" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_rest" value="REST API / JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="node_vue" target="node_dotnet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_ef" value="EF Core / SQL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="node_dotnet" target="node_db">
+          <mxGeometry x="-0.2" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="230" y="210" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_embed" value="Vector Generation" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="node_dotnet" target="node_ai">
+          <mxGeometry x="-0.2" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="570" y="210" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_semantic" value="Semantic Search" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;dashed=1;strokeWidth=2;" edge="1" parent="1" source="node_ai" target="node_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_callback" value="Contextual Response" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.75;exitY=0;entryX=0.75;entryY=1;dashed=1;" edge="1" parent="1" source="node_dotnet" target="node_vue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
